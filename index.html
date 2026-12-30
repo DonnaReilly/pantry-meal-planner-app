@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pantry — Weekly Meal Planner &amp; Auto Grocery List</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="leaf-mark" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M5 19C5 11 11 5 19 5c0 8-6 14-14 14z" fill="#fff"/><path d="M5 19l9-9" stroke="#2D6A4F" stroke-width="2" stroke-linecap="round"/></svg>
+        </span>
+        <div>
+          <span class="brand-name">Pantry</span>
+          <span class="brand-sub">Smart Weekly Meal Planner</span>
+        </div>
+      </div>
+      <nav class="tabs" aria-label="Main views">
+        <button class="tab active" data-view="planner">Weekly Plan</button>
+        <button class="tab" data-view="recipes">Recipes</button>
+        <button class="tab" data-view="grocery">Grocery List <span class="count-pill" id="groc-badge">0</span></button>
+      </nav>
+    </header>
+
+    <main class="main">
+      <!-- WEEKLY PLANNER -->
+      <section id="view-planner" class="view active">
+        <div class="banner">
+          <div>
+            <h1>This Week's Menu</h1>
+            <p>Click any meal slot to swap a recipe. Your grocery list updates automatically.</p>
+          </div>
+          <div class="macro-summary" id="macro-summary"></div>
+        </div>
+        <div class="week-grid" id="week-grid"></div>
+      </section>
+
+      <!-- RECIPES -->
+      <section id="view-recipes" class="view">
+        <div class="filter-bar" id="diet-filters">
+          <button class="chip active" data-diet="All">All Recipes</button>
+          <button class="chip" data-diet="High Protein">High Protein</button>
+          <button class="chip" data-diet="Vegetarian">Vegetarian</button>
+          <button class="chip" data-diet="Under 25m">Under 25m</button>
+        </div>
+        <div class="recipe-grid" id="recipe-grid"></div>
+      </section>
+
+      <!-- GROCERY LIST -->
+      <section id="view-grocery" class="view">
+        <div class="grocery-head card">
+          <div>
+            <h2>Auto-Generated Grocery List</h2>
+            <p class="muted" id="groc-sub">Compiled from your weekly meals</p>
+          </div>
+          <form id="custom-item-form" class="inline-form">
+            <input type="text" id="custom-item-input" placeholder="Add extra item (e.g. Oat milk)..." required aria-label="Add grocery item" />
+            <button type="submit" class="btn btn-herb">Add</button>
+          </form>
+        </div>
+        <div class="aisle-grid" id="aisle-grid"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>Pantry Meal Planner Demo · Saved locally in browser</span>
+      <a href="https://donnareilly.site" target="_blank" rel="noopener">Designed &amp; built by Donna Reilly · donnareilly.site</a>
+    </footer>
+  </div>
+
+  <!-- SLOT PICKER MODAL -->
+  <dialog id="slot-modal" class="modal" aria-labelledby="sm-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="sm-title">Choose a Recipe</h2>
+        <button type="button" class="close-x" data-close aria-label="Close">&times;</button>
+      </div>
+      <div id="picker-list" class="picker-list"></div>
+    </div>
+  </dialog>
+
+  <!-- RECIPE DETAIL MODAL -->
+  <dialog id="recipe-modal" class="modal" aria-labelledby="rm-title">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h2 id="rm-title">Recipe</h2>
+        <button type="button" class="close-x" data-close aria-label="Close">&times;</button>
+      </div>
+      <div id="recipe-detail-body"></div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
